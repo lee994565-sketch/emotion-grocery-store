@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  《情绪杂货店》融合新闻 H5 · 手动编辑指引                          ║
+╠══════════════════════════════════════════════════════════════╣
+║  用 VS Code / 记事本等任意编辑器打开本文件即可编辑，保存后刷新预览。 ║
+║                                                              ║
+║  ■ 常改内容速查（Ctrl+F 搜索对应标记）：                          ║
+║  ① 换图片：图片都在 assets/ 文件夹，替换同名文件即可生效；         ║
+║  ② 改文字：搜索【01 号货架】~【出店口】等章节标记，               ║
+║     每个章节的 <section> 就是页面的一屏                          ║
+║  ③ 待补充素材位：搜索"待补充"（语音条/专家视频/唱片音效）          ║
+║  ④ 改颜色：文件顶部 :root{…} 里集中定义了全部配色变量              ║
+║  ⑤ 新闻游戏：搜索 "QUESTIONS" 改关卡文案和扣钱金额；               ║
+║     搜索 "RESULTS" 改三派结果的判定门槛和文案                      ║
+║  ⑥ 音效：搜索 "音效合成"，有真实素材可换成 <audio> 播放            ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>情绪杂货店 · 一家售卖快乐的商店</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+:root{
+  --pink:#F9CBD6;
+  --pink-deep:#F2A2B9;
+  --pink-soft:#FDE7ED;
+  --blue:#A9C6E8;
+  --blue-deep:#7FA9D9;
+  --blue-soft:#E4EFFA;
+  --cream:#FFF8F0;
+  --sand:#F7E9D2;
+  --orange:#F4B97E;
+  --orange-deep:#E89C52;
+  --yellow:#F9DC8A;
+  --mint:#5EC3B9;
+  --ink:#57506B;
+  --ink-light:#8A8399;
+  --white:#FFFFFF;
+  --shadow:0 8px 24px rgba(87,80,107,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","HarmonyOS Sans SC",sans-serif;
+  background:#EFE6EA;color:var(--ink);
+  display:flex;justify-content:center;overflow-x:hidden;
+}
+#app{width:100%;max-width:420px;background:var(--cream);position:relative;box-shadow:0 0 40px rgba(0,0,0,.12);overflow:hidden;}
+section{position:relative;padding:52px 20px 60px;overflow:hidden;}
+@supports(padding:max(0px)){section{padding-bottom:max(60px,env(safe-area-inset-bottom));}}
+h1,h2,h3,h4{font-weight:700;}
+.chip{display:inline-block;background:var(--pink);color:#fff;font-size:11px;padding:5px 13px;border-radius:999px;letter-spacing:2px;margin-bottom:12px;}
+.chip.blue{background:var(--blue);}
+.chip.orange{background:var(--orange);}
+h2.sec-title{font-size:22px;line-height:1.5;margin-bottom:6px;}
+h2.sec-title .hl{color:var(--pink-deep);}
+p.body{font-size:14.5px;line-height:1.95;color:var(--ink);margin:12px 0;}
+p.body.dim{color:var(--ink-light);font-size:13px;}
+p.body + p.body{margin-top:14px;}
+.source{font-size:10.5px;color:var(--ink-light);margin-top:10px;line-height:1.7;}
+.card{background:var(--white);border-radius:22px;padding:22px 18px;box-shadow:var(--shadow);margin:18px 0;}
+.sub-h{
+  display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;
+  margin:30px 0 8px;
+}
+.sub-h::before{content:"";width:5px;height:20px;border-radius:99px;background:var(--pink-deep);}
+.sub-h.b::before{background:var(--blue-deep);}
+.sub-h .tag{font-size:10px;color:var(--ink-light);font-weight:400;letter-spacing:1px;}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.on{opacity:1;transform:none;}
+/* ---------- 封面 ---------- */
+#cover{min-height:100vh;padding:0;display:flex;flex-direction:column;cursor:pointer;position:relative;
+  background:linear-gradient(180deg,#FBD8DF 0%,#FDEEF1 60%,#FFF8F0 100%);}
+#cover .sky{text-align:center;padding-top:56px;position:relative;z-index:2;}
+#cover .balloons{position:absolute;top:0;left:0;width:100%;pointer-events:none;z-index:1;
+  animation:sway 5s ease-in-out infinite alternate;}
+@keyframes sway{from{transform:translateY(0) rotate(0deg);}to{transform:translateY(9px) rotate(.6deg);}}
+#cover h1{font-size:32px;color:var(--ink);letter-spacing:2px;}
+#cover h1 span{color:var(--pink-deep);}
+#cover .sub{font-size:12.5px;color:var(--ink-light);margin-top:10px;letter-spacing:.5px;padding:0 24px;line-height:2;}
+#cover .shop-wrap{position:relative;margin-top:18px;flex:1;display:flex;align-items:flex-start;justify-content:center;}
+#cover .shop-wrap img{width:100%;display:block;}
+#door-hint{position:absolute;left:50%;top:58%;transform:translateX(-50%);
+  background:rgba(255,255,255,.92);border-radius:999px;padding:9px 17px;
+  font-size:12.5px;color:var(--pink-deep);font-weight:600;white-space:nowrap;
+  box-shadow:0 4px 14px rgba(242,162,185,.4);animation:pulse 1.6s ease-in-out infinite;pointer-events:none;}
+@keyframes pulse{0%,100%{transform:translateX(-50%) scale(1);opacity:1;}50%{transform:translateX(-50%) scale(1.08);opacity:.75;}}
+#cover.opening{animation:zoomIn 1.1s ease forwards;}
+@keyframes zoomIn{to{transform:scale(2.6);opacity:0;}}
+.scroll-hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+  font-size:11px;color:var(--ink-light);letter-spacing:2px;text-align:center;}
+.scroll-hint::after{content:"";display:block;width:2px;height:24px;margin:7px auto 0;
+  background:linear-gradient(var(--pink-deep),transparent);animation:drop 1.4s ease-in-out infinite;}
+@keyframes drop{0%{transform:translateY(-6px);opacity:0;}50%{opacity:1;}100%{transform:translateY(8px);opacity:0;}}
+/* ---------- 01 三件商品 ---------- */
+.goods-grid{display:flex;flex-direction:column;gap:18px;margin-top:20px;}
+.good{background:var(--white);border-radius:24px;box-shadow:var(--shadow);padding:18px 16px 16px;
+  position:relative;cursor:pointer;transition:transform .25s ease;}
+.good:active{transform:scale(.97);}
+.good .good-name{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;}
+.good .good-name .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.good .good-desc{font-size:12.5px;color:var(--ink-light);margin-top:6px;line-height:1.7;}
+.good .tap-tip{position:absolute;top:14px;right:14px;font-size:11px;color:var(--pink-deep);
+  background:var(--pink-soft);padding:3px 10px;border-radius:999px;animation:pulse2 1.6s infinite;z-index:4;}
+@keyframes pulse2{0%,100%{opacity:1;}50%{opacity:.5;}}
+.stage{margin-top:14px;height:230px;border-radius:18px;display:flex;align-items:center;
+  justify-content:center;position:relative;overflow:hidden;}
+.stage.gift{background:linear-gradient(135deg,var(--pink-soft),#FBE3EE);}
+.stage.squish{background:linear-gradient(135deg,var(--blue-soft),#F3E7F6);}
+.stage.tickets{background:linear-gradient(135deg,var(--sand),var(--pink-soft));}
+#gift-img{width:112px;transition:transform .5s cubic-bezier(.34,1.56,.64,1);position:relative;z-index:2;}
+.good.opened #gift-img{transform:scale(.85) rotate(-8deg);opacity:0;}
+.gift-burst{position:absolute;width:13px;height:13px;border-radius:50%;top:50%;left:50%;opacity:0;z-index:1;}
+.good.opened .gift-burst{animation:burst .9s ease forwards;}
+@keyframes burst{0%{transform:translate(0,0) scale(1);opacity:1;}100%{transform:translate(var(--bx),var(--by)) scale(.4);opacity:0;}}
+.result-photo{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3;display:none;
+}
+.good.opened .result-photo{display:block;animation:popIn .5s ease;}
+@keyframes popIn{0%{transform:scale(.75);opacity:0;}100%{transform:scale(1);opacity:1;}}
+/* 背景音乐按钮 */
+#bgm-btn{position:fixed;top:14px;right:14px;z-index:99;width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,.9);box-shadow:var(--shadow);display:none;align-items:center;justify-content:center;
+  font-size:17px;color:var(--pink-deep);cursor:pointer;user-select:none;}
+#bgm-btn.playing{animation:spin 3s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+#bgm-btn:active{transform:scale(.92);}
+#bgm-btn.playing:active{animation-play-state:paused;}
+/* 盲盒抽卡结果文字 */
+.draw-result{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:13px;font-weight:700;
+  color:var(--blue-deep);z-index:4;opacity:0;transform:translateY(6px);transition:opacity .35s .2s,transform .35s .2s;
+  background:rgba(255,255,255,.85);margin:0 10px;border-radius:12px;padding:4px 6px;pointer-events:none;}
+.draw-result.hidden-hit{color:#fff;background:linear-gradient(90deg,#E8628C,#F4A0B8);}
+.good.opened .draw-result{opacity:1;transform:translateY(0);}
+/* 解压小玩具左右滑动 */
+.stage-swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:18px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.stage-swipe::-webkit-scrollbar{display:none;}
+.stage-slide{flex:0 0 100%;scroll-snap-align:center;padding:4px;}
+.slide-label{font-size:11px;color:var(--ink-light);text-align:center;margin-bottom:6px;font-weight:600;}
+#muyu-img{width:150px;transition:transform .12s ease;}
+#muyu-stage{cursor:pointer;}
+#muyu-stage.knock #muyu-img{transform:scale(.86) rotate(-5deg);}
+#muyu-stage .squish-count{color:#D08A3E;}
+.photo-note{
+  position:absolute;left:10px;bottom:10px;z-index:4;background:rgba(0,0,0,.35);color:#fff;
+  font-size:10.5px;padding:4px 10px;border-radius:999px;backdrop-filter:blur(4px);display:none;
+}
+.good.opened .photo-note{display:block;}
+/* 捏捏 */
+#squish-img{width:140px;transition:transform .15s ease;transform-origin:center;cursor:pointer;
+  filter:drop-shadow(0 10px 14px rgba(127,169,217,.35));}
+.stage.squish.squeezing #squish-img{transform:scale(.72,.5);}
+.stage.squish.squeezing{animation:jiggle .3s ease;}
+@keyframes jiggle{0%,100%{transform:rotate(0);}25%{transform:rotate(-1.2deg);}75%{transform:rotate(1.2deg);}}
+.squish-count{position:absolute;bottom:10px;right:12px;font-size:11px;color:var(--blue-deep);
+  background:rgba(255,255,255,.85);padding:3px 10px;border-radius:999px;z-index:3;}
+/* 门票 */
+#ticket-img{width:76%;border-radius:10px;box-shadow:0 10px 20px rgba(87,80,107,.18);
+  transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .4s;cursor:pointer;position:relative;z-index:2;}
+.good.opened #ticket-img{transform:rotate(-6deg) scale(.9);opacity:0;}
+.scroll-next{position:relative;text-align:center;font-size:11px;color:var(--ink-light);letter-spacing:2px;margin:26px 0 10px;}
+.scroll-next::after{content:"";display:block;width:2px;height:24px;margin:8px auto 0;
+  background:linear-gradient(var(--pink-deep),transparent);animation:drop 1.4s ease-in-out infinite;}
+/* ---------- 图表通用 ---------- */
+.chart-card{background:var(--white);border-radius:22px;padding:20px 16px 14px;box-shadow:var(--shadow);margin:18px 0;}
+.chart-title{font-size:14.5px;font-weight:700;margin-bottom:2px;}
+.chart-title .sub{font-size:11px;color:var(--ink-light);font-weight:400;margin-top:3px;}
+/* 柱状图（像素高度，避免百分比高度失效） */
+.bar-chart{display:flex;align-items:flex-end;justify-content:space-around;height:190px;padding:0 2px;margin-top:16px;}
+.bar-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:22%;height:100%;}
+.bar-item .val{font-size:12px;font-weight:700;color:var(--pink-deep);margin-bottom:5px;opacity:0;transition:opacity .6s .8s;}
+.bar-item:nth-child(3) .val{color:var(--blue-deep);}
+.bar-item:nth-child(4) .val{color:var(--orange-deep);}
+.bar-item .bar{width:26px;border-radius:10px 10px 4px 4px;height:0;transition:height 1.2s cubic-bezier(.22,1,.36,1);
+  background:linear-gradient(180deg,var(--pink-deep),var(--pink));}
+.bar-item:nth-child(3) .bar{background:linear-gradient(180deg,var(--blue-deep),var(--blue));}
+.bar-item:nth-child(4) .bar{background:linear-gradient(180deg,var(--orange-deep),var(--orange));}
+.bar-item .year{font-size:10.5px;color:var(--ink-light);margin-top:8px;}
+.bar-chart.on .bar-item .val{opacity:1;}
+/* 四格数据 */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 4px;}
+.stat-cell{background:var(--cream);border-radius:16px;padding:16px 14px;position:relative;}
+.stat-cell h4{font-size:13px;color:var(--ink);display:inline-block;border-bottom:3px solid var(--mint);padding-bottom:2px;}
+.stat-cell .sn{margin:8px 0 6px;color:var(--mint);}
+.stat-cell .sn b{font-size:26px;font-weight:800;letter-spacing:-.5px;}
+.stat-cell .sn{font-size:12px;font-weight:600;}
+.stat-cell p{font-size:11px;color:var(--ink-light);line-height:1.7;}
+.stat-cell .tag{display:inline-block;font-size:10px;color:var(--mint);background:rgba(94,195,185,.12);
+  border-radius:999px;padding:3px 9px;margin-top:8px;}
+/* 大数字 */
+.big-nums{display:flex;gap:12px;margin:16px 0;}
+.big-num{flex:1;background:var(--white);border-radius:20px;padding:15px 8px;text-align:center;box-shadow:var(--shadow);}
+.big-num .n{font-size:22px;font-weight:800;color:var(--pink-deep);}
+.big-num.blue .n{color:var(--blue-deep);}
+.big-num.orange .n{color:var(--orange-deep);}
+.big-num .t{font-size:10.5px;color:var(--ink-light);margin-top:6px;line-height:1.6;}
+/* 横向条形图 */
+.h-bar{margin:13px 0;}
+.h-bar .hb-label{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:6px;align-items:baseline;}
+.h-bar .hb-label b{color:var(--ink);font-weight:600;}
+.h-bar .hb-label span{color:var(--pink-deep);font-weight:800;white-space:nowrap;}
+.h-bar .hb-track{height:14px;background:#F3ECF0;border-radius:999px;overflow:hidden;}
+.h-bar .hb-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--pink-deep));
+  transition:width 1.3s cubic-bezier(.22,1,.36,1);}
+.h-bar.b .hb-fill{background:linear-gradient(90deg,var(--blue),var(--blue-deep));}
+.h-bar.b .hb-label span{color:var(--blue-deep);}
+.h-bar.g .hb-fill{background:linear-gradient(90deg,#8FD9B5,var(--mint));}
+.h-bar.g .hb-label span{color:var(--mint);}
+.h-bar.y .hb-fill{background:linear-gradient(90deg,var(--yellow),var(--orange));}
+.h-bar.y .hb-label span{color:var(--orange-deep);}
+.h-bar.r .hb-fill{background:linear-gradient(90deg,#F3B0A5,#E88A7D);}
+.h-bar.r .hb-label span{color:#E88A7D;}
+/* ---------- 转场 ---------- */
+.transition-band{background:linear-gradient(135deg,var(--pink) 0%,var(--blue) 100%);padding:40px 28px;text-align:center;color:#fff;}
+.transition-band p{font-size:15.5px;line-height:2;font-weight:600;letter-spacing:1px;}
+/* ---------- 账单滑动卡片 ---------- */
+.swipe-wrap{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;}
+.swipe-wrap::-webkit-scrollbar{display:none;}
+.bill-card{min-width:86%;scroll-snap-align:center;background:var(--white);border-radius:22px;box-shadow:var(--shadow);padding:20px 16px;}
+.bill-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.avatar-slot{width:50px;height:50px;border-radius:50%;border:2px dashed var(--blue);display:flex;align-items:center;
+  justify-content:center;font-size:9.5px;color:var(--blue-deep);background:var(--blue-soft);text-align:center;flex-shrink:0;line-height:1.35;}
+.bill-head .who b{display:block;font-size:14.5px;}
+.bill-head .who span{font-size:11px;color:var(--ink-light);}
+.avatar-img{width:50px;height:50px;border-radius:50%;object-fit:cover;flex-shrink:0;
+  border:2px solid var(--pink);box-shadow:var(--shadow);}
+.voice-pill{display:flex;align-items:center;gap:10px;background:var(--pink-soft);
+  border:2px solid var(--pink-deep);border-radius:14px;padding:10px 12px;margin:10px 0;cursor:pointer;
+  transition:transform .15s ease;user-select:none;}
+.voice-pill:active{transform:scale(.97);}
+.voice-pill .vp-icon{width:30px;height:30px;border-radius:50%;background:var(--pink-deep);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.voice-pill .vp-label{flex:1;font-size:12.5px;color:var(--pink-deep);font-weight:600;}
+.voice-pill .vp-time{font-size:11px;color:var(--ink-light);}
+.audio-slot{border:2px dashed var(--pink-deep);background:var(--pink-soft);border-radius:14px;
+  padding:11px 12px;display:flex;align-items:center;gap:10px;color:var(--pink-deep);font-size:11.5px;margin:10px 0;}
+.audio-slot .play-icon{width:26px;height:26px;border-radius:50%;background:var(--pink-deep);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;}
+.audio-slot .play-icon::after{content:"";border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px;}
+.wave{display:flex;align-items:center;gap:2px;flex:1;height:16px;}
+.wave i{width:3px;border-radius:2px;background:var(--pink-deep);opacity:.5;}
+.quote{font-size:13px;line-height:1.9;color:var(--ink);background:var(--cream);border-radius:12px;padding:10px 14px;margin-top:8px;}
+.swipe-tip{text-align:center;font-size:11px;color:var(--ink-light);letter-spacing:2px;}
+.swipe-tip::before{content:"⟵";margin-right:8px;}
+.swipe-tip::after{content:"⟶";margin-left:8px;}
+/* ---------- 图片横向画廊 ---------- */
+.gallery{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;}
+.gallery::-webkit-scrollbar{display:none;}
+.gallery .ph{scroll-snap-align:center;flex-shrink:0;}
+.gallery .ph img{height:170px;width:auto;max-width:74vw;object-fit:cover;border-radius:16px;
+  box-shadow:var(--shadow);display:block;}
+/* 专家问答 */
+.qa-q{font-size:13.5px;font-weight:700;color:var(--ink);background:var(--blue-soft);border-radius:12px;
+  padding:11px 14px;line-height:1.8;margin:12px 0;}
+.qa-a{font-size:13px;color:var(--ink);line-height:1.95;margin:10px 0;text-align:justify;}
+.qa-a b{color:var(--pink-deep);}
+.gallery .ph figcaption{font-size:10px;color:var(--ink-light);text-align:center;margin-top:5px;}
+/* ---------- 情绪标签 ---------- */
+.emo-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;}
+.emo-tab{flex:1 1 42%;background:var(--white);border-radius:18px;padding:14px 8px;text-align:center;
+  box-shadow:var(--shadow);cursor:pointer;transition:all .3s ease;border:2px solid transparent;}
+.emo-tab .icon{font-size:22px;}
+.emo-tab .name{font-weight:700;font-size:13.5px;margin-top:5px;}
+.emo-tab .en{font-size:9px;color:var(--ink-light);letter-spacing:1px;margin-top:2px;}
+.emo-tab.active{border-color:var(--pink-deep);background:var(--pink-soft);transform:translateY(-3px);}
+.emo-panel{display:none;background:var(--white);border-radius:22px;box-shadow:var(--shadow);
+  padding:20px 16px;margin-bottom:10px;animation:popIn .45s ease;}
+.emo-panel.show{display:block;}
+.emo-panel h3{font-size:15.5px;color:var(--pink-deep);margin-bottom:10px;}
+.emo-panel.blue h3{color:var(--blue-deep);}
+.emo-panel.orange h3{color:var(--orange-deep);}
+.emo-panel.green h3{color:var(--mint);}
+/* 旋转唱片 */
+.vinyl-row{display:flex;justify-content:space-around;gap:6px;margin:16px 0 4px;flex-wrap:wrap;}
+.vinyl-wrap{text-align:center;width:88px;}
+.vinyl{
+  width:64px;height:64px;border-radius:50%;margin:0 auto;cursor:pointer;position:relative;
+  background:
+    radial-gradient(circle at 50% 50%, var(--vc,#F2A2B9) 0 18%, transparent 19%),
+    repeating-radial-gradient(circle at 50% 50%, #3E3A4E 0 3px, #55506a 3px 4px);
+  box-shadow:0 6px 14px rgba(62,58,78,.3), inset 0 0 0 2px rgba(255,255,255,.15);
+  transition:transform .2s ease;
+}
+.vinyl::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;
+  background:var(--cream);transform:translate(-50%,-50%);}
+.vinyl:active{transform:scale(.92);}
+.vinyl.spinning{animation:spinV 2.4s linear infinite;}
+@keyframes spinV{to{transform:rotate(360deg);}}
+.vinyl-wrap .v-label{font-size:11px;color:var(--ink);font-weight:600;margin-top:8px;}
+.vinyl-wrap .v-status{font-size:9.5px;color:var(--ink-light);margin-top:2px;}
+/* ---------- 05 理由卡片（重设计） ---------- */
+.reason{background:var(--white);border-radius:20px;box-shadow:var(--shadow);padding:20px 18px 18px 24px;
+  margin:18px 0;position:relative;overflow:hidden;--c:var(--pink-deep);}
+.reason::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c);}
+.reason.c2{--c:var(--blue-deep);}
+.reason.c3{--c:var(--orange-deep);}
+.reason .no{position:absolute;right:14px;top:8px;font-size:46px;font-weight:800;line-height:1;opacity:.10;color:var(--c);}
+.reason h3{font-size:15.5px;margin:2px 0 8px;}
+.reason .r-emoji{margin-right:6px;}
+.reason p.body{font-size:13.5px;margin:0;color:var(--ink-light);}
+.reason p.body b{color:var(--ink);}
+/* 药丸数据（看见/回应/接住） */
+.pill-row{display:flex;align-items:flex-start;gap:10px;margin:14px 0;}
+.pill-tag{flex-shrink:0;background:var(--pink-deep);color:#fff;font-size:12px;font-weight:700;
+  padding:6px 12px;border-radius:999px;letter-spacing:2px;}
+.pill-body{flex:1;}
+.pill-track{height:30px;background:#F3ECF0;border-radius:999px;overflow:hidden;}
+.pill-fill{height:100%;width:0;border-radius:999px;display:flex;align-items:center;justify-content:flex-end;
+  padding-right:12px;background:linear-gradient(90deg,var(--blue),var(--mint));color:#fff;
+  font-size:13px;font-weight:800;transition:width 1.2s cubic-bezier(.22,1,.36,1);min-width:64px;}
+.pill-desc{font-size:11.5px;color:var(--ink-light);margin-top:6px;line-height:1.6;}
+.video-slot{border:2px dashed var(--blue);background:var(--blue-soft);border-radius:20px;height:160px;
+  display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;
+  color:var(--blue-deep);font-size:12.5px;font-weight:600;margin-top:8px;}
+.video-slot .cam{font-size:28px;}
+/* ---------- 新闻游戏 ---------- */
+#game{background:linear-gradient(160deg,#FBE0E8 0%,#EAF2FB 55%,#FFF6E9 100%);}
+.game-shell{background:rgba(255,255,255,.92);border-radius:24px;box-shadow:var(--shadow);padding:20px 16px;}
+.game-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.game-top .lv{font-size:11px;color:var(--ink-light);letter-spacing:1px;}
+.money-box{background:linear-gradient(135deg,var(--pink-deep),var(--pink));color:#fff;border-radius:16px;
+  padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;
+  box-shadow:0 6px 16px rgba(242,162,185,.4);}
+.money-box .label{font-size:12px;opacity:.9;}
+.money-box .num{font-size:19px;font-weight:800;transition:transform .3s ease;}
+.money-box .num.shake{animation:shake .5s ease;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}
+.q-title{font-size:14.5px;font-weight:700;line-height:1.75;margin-bottom:14px;}
+.q-title .scene{font-size:11.5px;color:var(--pink-deep);display:block;margin-bottom:4px;letter-spacing:1px;}
+.opt{display:flex;gap:11px;align-items:flex-start;background:var(--cream);border:2px solid transparent;
+  border-radius:15px;padding:13px 12px;cursor:pointer;margin-bottom:10px;transition:all .2s ease;
+  font-size:12.5px;line-height:1.7;}
+.opt:hover,.opt:active{border-color:var(--pink-deep);transform:translateX(4px);}
+.opt .abc{width:23px;height:23px;border-radius:50%;background:var(--pink);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-weight:700;font-size:11px;flex-shrink:0;}
+.opt .cost{color:var(--orange-deep);font-weight:700;white-space:nowrap;}
+.game-progress{display:flex;gap:6px;justify-content:center;margin:4px 0 14px;}
+.game-progress i{width:24px;height:6px;border-radius:99px;background:#EDE3E9;transition:background .4s;}
+.game-progress i.done{background:var(--pink-deep);}
+.result-hero{text-align:center;padding:12px 0;}
+.result-hero .type{font-size:24px;font-weight:800;color:var(--pink-deep);margin:10px 0 6px;}
+.result-hero .desc{font-size:12.5px;color:var(--ink-light);line-height:1.9;}
+.result-hero .desc.money{margin-top:10px;color:var(--ink);font-weight:700;font-size:13.5px;}
+.result-hero .emoji{font-size:42px;display:block;animation:popIn .6s ease;}
+.share-btn{display:block;width:100%;min-height:46px;background:linear-gradient(135deg,var(--pink-deep),var(--orange));
+  color:#fff;border:none;border-radius:999px;padding:13px;font-size:14.5px;font-weight:700;cursor:pointer;
+  margin-top:14px;letter-spacing:2px;box-shadow:0 6px 16px rgba(242,162,185,.45);}
+.share-btn.ghost{background:var(--white);color:var(--pink-deep);box-shadow:var(--shadow);margin-top:10px;}
+/* ---------- 结尾 ---------- */
+#ending{background:linear-gradient(180deg,#FFF6E9 0%,#FDE9EF 50%,#F7DCE8 100%);text-align:center;padding-bottom:80px;}
+#ending .final-quote{font-size:16.5px;line-height:2.2;font-weight:700;color:var(--ink);}
+#ending .final-quote .hl{color:var(--pink-deep);}
+/* 生成海报 */
+.poster-slot{margin:26px 0 10px;}
+.poster-output{display:none;}
+.poster-output img{width:88%;max-width:320px;border-radius:16px;box-shadow:0 12px 30px rgba(87,80,107,.25);
+  display:block;margin:0 auto;}
+.poster-hint{font-size:11px;color:var(--ink-light);margin-top:12px;line-height:1.8;}
+footer{background:#3E3A4E;color:#B9B3C6;text-align:center;font-size:10.5px;line-height:2;padding:24px 18px 30px;}
+footer b{color:#fff;font-size:11.5px;letter-spacing:2px;display:block;margin-bottom:6px;}
+#toast{position:fixed;left:50%;bottom:60px;transform:translateX(-50%) translateY(30px);
+  background:rgba(87,80,107,.92);color:#fff;font-size:13px;padding:10px 20px;border-radius:999px;
+  opacity:0;transition:all .4s ease;z-index:99;white-space:nowrap;pointer-events:none;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+@media(min-width:421px){body{padding:20px 0;}}
+</style>
+</head>
+<body>
+<div id="bgm-btn" title="背景音乐">♪</div>
+<audio id="bgm" loop src="assets/bgm.mp3" preload="metadata"></audio>
+
+<div id="app">
+
+  <!-- ========== 封面 ========== -->
+  <section id="cover">
+    <img class="balloons" src="assets/balloons.png" alt="">
+    <div class="sky reveal on">
+      <h1>情绪<span>杂货店</span></h1>
+      <div class="sub">欢迎光临<br>今天，你想把哪一种快乐带回家？</div>
+    </div>
+    <div class="shop-wrap">
+      <img src="assets/bg.jpg" alt="情绪杂货店">
+      <div id="door-hint">🚪 点击店门 · 进入商店</div>
+    </div>
+    <div class="scroll-hint">向下探索</div>
+  </section>
+
+  <!-- ========== 01 快乐可以被购买吗 ========== -->
+  <section id="sec1">
+    <div class="reveal">
+      <span class="chip">01 号货架</span>
+      <h2 class="sec-title">快乐真的<span class="hl">可以被购买</span>吗？</h2>
+      <p class="body">你有没有过这样的时刻？</p>
+      <p class="body dim">工作学习很累，于是买了一些盲盒、谷子、周边奖励自己；心情不好，于是买了一堆解压玩具——捏捏、tangle等等；为了一场演唱会，愿意花上几百甚至上千元。</p>
+      <p class="body">它们或许不是生活必需品，却可能在某个疲惫的瞬间，带来一点惊喜、一份陪伴，或一段值得反复回味的记忆。越来越多年轻人开始愿意为这样的感受付费。</p>
+      <p class="body"><b>当消费不再只关注商品的实用功能，快乐、治愈、陪伴和认同，也逐渐成为购买理由。</b></p>
+      <p class="body" style="text-align:center;font-size:16.5px;font-weight:700;color:var(--pink-deep);letter-spacing:1px;margin-top:14px;">—— 我们究竟在为什么买单？——</p>
+      <p class="body dim">👇 点击货架上的商品，试试它们的手感</p>
+    </div>
+
+    <div class="goods-grid reveal">
+      <!-- 礼物盒 → 拆开的盲盒 -->
+      <div class="good" id="good-gift">
+        <span class="tap-tip" id="gift-tip">点击抽一个 🎁</span>
+        <div class="good-name"><span class="dot" style="background:var(--pink-deep)"></span>盲盒</div>
+        <div class="good-desc">来试试你有没有抽到隐藏款的手气吧~</div>
+        <div class="stage gift">
+          <span class="gift-burst" style="--bx:-70px;--by:-50px;background:var(--yellow)"></span>
+          <span class="gift-burst" style="--bx:70px;--by:-40px;background:var(--blue)"></span>
+          <span class="gift-burst" style="--bx:-60px;--by:50px;background:var(--pink-deep)"></span>
+          <span class="gift-burst" style="--bx:65px;--by:55px;background:var(--orange)"></span>
+          <img id="gift-img" src="assets/gift.png" alt="礼物盒">
+          <img class="result-photo" id="box-result" src="assets/box-1.png" alt="抽中的盲盒">
+          <span class="draw-result" id="draw-result"></span>
+        </div>
+      </div>
+
+      <!-- 解压小玩具：捏捏 / 木鱼 左右滑动 -->
+      <div class="good" id="good-squish">
+        <div class="good-name"><span class="dot" style="background:var(--blue-deep)"></span>解压小玩具</div>
+        <div class="good-desc">捏一捏，敲一敲，生活中的烦恼没什么大不了~</div>
+        <div class="stage-swipe">
+          <div class="stage-slide">
+            <div class="slide-label">① 捏捏 · 按住不放连捏</div>
+            <div class="stage squish" id="squish-stage">
+              <img id="squish-img" src="assets/squishy.png" alt="捏捏">
+              <span class="squish-count" id="squish-count">已捏 0 次</span>
+            </div>
+          </div>
+          <div class="stage-slide">
+            <div class="slide-label">② 木鱼 · 点一点敲一敲</div>
+            <div class="stage squish" id="muyu-stage">
+              <img id="muyu-img" src="assets/muyu.png" alt="木鱼">
+              <span class="squish-count" id="muyu-count">功德 +0</span>
+            </div>
+          </div>
+        </div>
+        <div class="swipe-tip" style="margin-top:10px;">👈 左右滑动切换 👉</div>
+      </div>
+
+      <!-- 门票 → 演唱会现场 -->
+      <div class="good" id="good-ticket">
+        <span class="tap-tip">点击检票 🎫</span>
+        <div class="good-name"><span class="dot" style="background:var(--orange-deep)"></span>演唱会门票</div>
+        <div class="good-desc">青春没有售价，硬座直达线下。</div>
+        <div class="stage tickets">
+          <img id="ticket-img" src="assets/ticket.png" alt="门票">
+          <img class="result-photo" src="assets/concert.png" alt="演唱会现场">
+          <span class="photo-note">📷 演唱会现场</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-next">向下滑动 · 继续探索</div>
+  </section>
+
+  <!-- ========== 02 数据 ========== -->
+  <section id="sec2" style="background:linear-gradient(180deg,var(--cream),#FBEFF2);">
+    <div class="reveal">
+      <span class="chip blue">02 号货架</span>
+      <h2 class="sec-title">情绪价值，正在成为<br>消费增长的<span class="hl">新动力</span></h2>
+      <p class="body">过去，人们购买商品首先考虑的是它能做什么、是否实用、价格是否划算。如今，一些看似并非必需的商品和体验，也开始进入年轻人的消费清单。</p>
+      <p class="body dim">买一个盲盒，是为了拆开包装时的未知与惊喜；买一只毛绒玩具，是为了给日常生活增添一点陪伴；花钱去看一场演唱会，则是为了亲临现场，与喜欢的音乐和同好共享一段记忆。</p>
+      <p class="body">这些消费背后，有一个共同的关键词——<b style="color:var(--pink-deep)">情绪价值</b>。</p>
+    </div>
+
+    <div class="chart-card reveal">
+      <div class="chart-title">📈 我国情绪消费市场规模（万亿元）</div>
+      <div class="bar-chart" id="chart-market">
+        <div class="bar-item"><div class="val">1.63</div><div class="bar" data-h="62px"></div><div class="year">2022</div></div>
+        <div class="bar-item"><div class="val">2.31</div><div class="bar" data-h="88px"></div><div class="year">2024</div></div>
+        <div class="bar-item"><div class="val">2.72<span style="font-size:9px">E</span></div><div class="bar" data-h="103px"></div><div class="year">2025E</div></div>
+        <div class="bar-item"><div class="val">4.50<span style="font-size:9px">E</span></div><div class="bar" data-h="165px"></div><div class="year">2029E</div></div>
+      </div>
+      <div class="source">数据来源：央视网 / 中国旅游协会、中国演出行业协会、中国玩协、《2025中国青年生活全景报告》</div>
+    </div>
+
+    <p class="body reveal">文旅体验、演出消费、潮玩收藏和兴趣消费等领域的持续升温，意味着情绪价值正在从消费中的<b>附加体验</b>，逐渐成为影响消费选择的<b>重要因素</b>。</p>
+
+    <!-- 文旅/演出/潮玩/快乐消费 四格数据 -->
+    <div class="chart-card reveal">
+      <div class="chart-title">🔥 细分领域的情绪经济有多热</div>
+      <div class="stat-grid">
+        <div class="stat-cell">
+          <h4>文旅体验</h4>
+          <div class="sn"><b data-count="53.07">0</b>亿人次</div>
+          <p>2026年前三季度国内出游<br>同比 +6.2%</p>
+          <span class="tag">慢充旅游 · 深度体验</span>
+        </div>
+        <div class="stat-cell">
+          <h4>演出消费</h4>
+          <div class="sn"><b data-count="304.08">0</b>亿元</div>
+          <p>2026年上半年演出票房<br>同比 +9.41%</p>
+          <span class="tag">情绪释放 · 共鸣连接</span>
+        </div>
+        <div class="stat-cell">
+          <h4>潮玩与收藏</h4>
+          <div class="sn"><b data-count="676.9">0</b>亿元</div>
+          <p>2025年零售规模<br>同比 +45.4%</p>
+          <span class="tag">IP陪伴 · 兴趣归属</span>
+        </div>
+        <div class="stat-cell">
+          <h4>年轻快乐消费</h4>
+          <div class="sn"><b data-count="56.3" data-suffix="%">0</b></div>
+          <p>青年主动为快乐买单占比<br>较2024年 +16.2个百分点</p>
+          <span class="tag">兴趣消费 · 精神滋养</span>
+        </div>
+      </div>
+      <div class="source">数据来源：中国旅游协会、中国演出行业协会、中国玩协、《2025中国青年生活全景报告》</div>
+    </div>
+
+    <div class="reveal">
+      <p class="body">在悦己、社交和成瘾型消费当中，<b>悦己型消费占据主导地位</b>。艾媒咨询去年8月发布的《2025-2029年中国情绪经济消费趋势洞察报告》（以下简称《洞察报告》）显示，44%的消费者表示，情绪消费是自身的一种消费追求，42.71%是日常情绪的自我调节，39.86%是为了自我奖励、取悦自己。</p>
+      <p class="body">消费者从"为他人评价买单"转向<b>"以自我感受为中心"</b>，将情绪满足视为消费的核心诉求。消费者的悦己消费正为情绪经济筑牢发展根基，推动行业进入结构性增长的阶段。</p>
+    </div>
+  </section>
+
+  <!-- 转场 -->
+  <div class="transition-band reveal">
+    <p>但情绪消费的变化，并不只是<br>市场规模的增长。<br>它还悄悄进入了年轻人的日常生活。</p>
+  </div>
+
+  <!-- ========== 03 生活的时刻 ========== -->
+  <section id="sec3">
+    <div class="reveal">
+      <span class="chip">03 号货架</span>
+      <h2 class="sec-title">情绪消费，发生在<br>生活的哪些<span class="hl">时刻</span>？</h2>
+      <p class="body">数据可以告诉我们情绪经济正在盛行，却无法完全解释一笔消费对一个人的意义。为了理解这些选择，我们走进了几位年轻的消费者——</p>
+    </div>
+
+    <h3 class="sub-h reveal">(1) TA们的快乐账单 <span class="tag">左右滑动查看</span></h3>
+    <div class="swipe-wrap reveal">
+      <div class="bill-card">
+        <div class="bill-head">
+          <img class="avatar-img" src="assets/avatar-1.png" alt="梁皓玮头像">
+          <div class="who"><b>梁皓玮</b><span>最近购买：拼豆手工</span></div>
+        </div>
+        <div class="voice-pill" data-src="assets/voice-1.mp3">
+          <span class="vp-icon">▶</span>
+          <span class="vp-label">播放采访原声</span>
+          <span class="vp-time">0:27</span>
+        </div>
+        <div class="quote">"其实每个人心里面都还住着自己小时候的那个版本，每个人都穿着大人的衣服去工作……排除掉外面的各种压力、纷扰，让我回到最简单、最纯真的那个样子，一坐坐一个下午，我很享受拼拼豆带来的心流状态。"<br><span style="font-size:11px;color:var(--ink-light)">—— 梁皓玮的采访原声</span></div>
+      </div>
+      <div class="bill-card">
+        <div class="bill-head">
+          <img class="avatar-img" src="assets/avatar-2.png" alt="糊面包头像">
+          <div class="who"><b>糊面包</b><span>本月购买：演唱会门票 ×1</span></div>
+        </div>
+        <div class="voice-pill" data-src="assets/voice-2.m4a">
+          <span class="vp-icon">▶</span>
+          <span class="vp-label">播放采访原声</span>
+          <span class="vp-time">--:--</span>
+        </div>
+        <div class="quote">"线下的氛围可以及时得到这种情绪反馈，去线下可以遇到很多同频的人，我觉得当下比较重要吧，看演唱会可以留下珍贵的回忆。"<br><span style="font-size:11px;color:var(--ink-light)">—— 糊面包的采访原声</span></div>
+      </div>
+      <div class="bill-card">
+        <div class="bill-head">
+          <img class="avatar-img" src="assets/avatar-3.png" alt="v v头像">
+          <div class="who"><b>v v</b><span>最近购买：充值乙游</span></div>
+        </div>
+        <div class="voice-pill" data-src="assets/voice-3.mp3">
+          <span class="vp-icon">▶</span>
+          <span class="vp-label">播放采访原声</span>
+          <span class="vp-time">--:--</span>
+        </div>
+        <div class="quote">"因为我喜欢游戏里的某个角色，所以我就会想要抽到他的卡，而且每次出的卡池卡面有很多种，我就非常想要抽到自己喜欢的剧情卡。印象里最深的是有一次节日限定卡池，我提前攒了一些游戏资源，但是没有抽到，后面我自己花了几百元，最后终于抽到了想要的卡面。当然没抽到的时候，就很不甘心，觉得已经投入了这么多，不想就这样停下来，这种感觉是很上头的。"<br><span style="font-size:11px;color:var(--ink-light)">—— v v的采访原声</span></div>
+      </div>
+    </div>
+    <div class="swipe-tip reveal">左右滑动切换消费者</div>
+    <div class="card reveal" style="margin-top:16px;">
+      <p class="body">每个人的消费选择各不相同，却都在为获得某种情绪体验而买单。有人从中获得片刻的轻松，也有人在寻找情感寄托。</p>
+      <p class="body">原来，情绪价值并没有统一的模样，它藏在每一笔消费的背后，也藏在当代年轻人对快乐、陪伴与自我满足的不同期待之中。</p>
+    </div>
+
+    <h3 class="sub-h b reveal">(2) 快乐不只属于特殊时刻</h3>
+    <div class="reveal">
+      <p class="body">情绪消费并不总是一次计划已久的大额支出。它可能发生在深夜刷手机时，也可能发生在工作间隙、上下班途中，甚至只是某个想奖励自己的普通日子。</p>
+    </div>
+
+    <div class="big-nums reveal">
+      <div class="big-num"><div class="n" data-count="43.4" data-suffix="%">0</div><div class="t">受访青年每天或每周<br>多次进行情绪消费</div></div>
+      <div class="big-num blue"><div class="n" data-count="949">0</div><div class="t">青年情绪消费月均<br>支出（元）</div></div>
+    </div>
+    <div class="source reveal">数据来源：上海市青少年研究中心联合Soul《2025 Z世代情绪消费报告》</div>
+
+    <p class="body reveal">从消费时段来看，<b>深夜22点后</b>是较为集中的时段，占33.2%；工作、学习之余的间歇喘息时刻占26.1%。此外，下班或放学后的休息时间、早晚通勤和午休时段，也成为情绪消费发生的日常场景。</p>
+
+    <div class="chart-card reveal">
+      <div class="chart-title">🕐 消费者情绪消费集中的时间段</div>
+      <div class="h-bar"><div class="hb-label"><b>早上8、9点 · 通勤途中</b><span>19.2%</span></div><div class="hb-track"><div class="hb-fill" data-w="58%"></div></div></div>
+      <div class="h-bar"><div class="hb-label"><b>中午11、12点 · 午休时候</b><span>16.1%</span></div><div class="hb-track"><div class="hb-fill" data-w="48%"></div></div></div>
+      <div class="h-bar b"><div class="hb-label"><b>工作、学习之余的间歇喘息时刻</b><span>26.1%</span></div><div class="hb-track"><div class="hb-fill" data-w="79%"></div></div></div>
+      <div class="h-bar"><div class="hb-label"><b>晚上19、20点 · 下班放学后休息时</b><span>19.8%</span></div><div class="hb-track"><div class="hb-fill" data-w="60%"></div></div></div>
+      <div class="h-bar b"><div class="hb-label"><b>晚上22点之后（深夜独处时）</b><span>33.2%</span></div><div class="hb-track"><div class="hb-fill" data-w="100%"></div></div></div>
+      <div class="source">数据来源：知萌《2026中国消费趋势报告》</div>
+    </div>
+
+    <p class="body reveal">这些数字说明，情绪消费正在变得更加<b>高频、日常和碎片化</b>。它不一定是一次昂贵的购物，也可能只是一杯喜欢的饮品、一件可爱的小物，或者一次短暂的娱乐体验。</p>
+  </section>
+
+  <!-- ========== 04 四种快乐 ========== -->
+  <section id="sec4" style="background:linear-gradient(180deg,#FFF8F0,#F6EFF8);">
+    <div class="reveal">
+      <span class="chip orange">04 号货架</span>
+      <h2 class="sec-title">我买到的，<br>到底是<span class="hl">哪一种快乐</span>？</h2>
+      <p class="body dim">👇 点击情绪标签，展开对应的消费场景、实拍与案例</p>
+    </div>
+
+    <div class="emo-tabs reveal">
+      <div class="emo-tab active" data-panel="p1"><div class="icon">🎁</div><div class="name">惊喜感</div><div class="en">SURPRISE</div></div>
+      <div class="emo-tab" data-panel="p2"><div class="icon">🧸</div><div class="name">陪伴感</div><div class="en">COMPANION</div></div>
+      <div class="emo-tab" data-panel="p3"><div class="icon">🎈</div><div class="name">释放感</div><div class="en">RELEASE</div></div>
+      <div class="emo-tab" data-panel="p4"><div class="icon">🎤</div><div class="name">归属感</div><div class="en">BELONGING</div></div>
+    </div>
+
+    <!-- 惊喜感 -->
+    <div class="emo-panel show" id="p1">
+      <h3>惊喜感 · 盲盒、抽卡与潮玩</h3>
+      <p class="body">拆开盲盒之前，没人知道里面是什么。未知带来的期待感，让"开盒"本身成为一种体验。对收藏者而言，角色形象、系列设计和IP认同，也可能让一个小小的玩具拥有超出实用价值的意义。</p>
+      <div class="gallery">
+        <figure class="ph"><img src="assets/surprise-1.png" alt="piske&usagi盲盒手办"><figcaption>盲盒手办</figcaption></figure>
+        <figure class="ph"><img src="assets/surprise-2.png" alt="角粒盲盒"><figcaption>拆盒瞬间</figcaption></figure>
+        <figure class="ph"><img src="assets/surprise-3.png" alt="盲盒挂件"><figcaption>隐藏款挂件</figcaption></figure>
+      </div>
+      <div class="big-nums" style="margin:8px 0 4px;">
+        <div class="big-num"><div class="n" data-count="676.9">0</div><div class="t">2025年国内潮流与收藏玩具<br>零售总额（亿元）</div></div>
+        <div class="big-num orange"><div class="n" data-count="45.4" data-suffix="%">0</div><div class="t">同比增长</div></div>
+      </div>
+      <div class="source">数据来源：中国玩具和婴童用品协会</div>
+    </div>
+
+    <!-- 陪伴感 -->
+    <div class="emo-panel blue" id="p2">
+      <h3>陪伴感 · 毛绒玩具与治愈系小物</h3>
+      <p class="body">一只放在床头的、带有某个IP或明星属性的玩偶，一件摆在办公桌上的小摆件，可能并没有复杂功能，却能让空间变得更有个人色彩。对一些年轻人而言，它们是日常生活里的情感寄托。</p>
+      <div class="gallery">
+        <figure class="ph"><img src="assets/companion-1.png" alt="办公桌上的小人偶"><figcaption>工位上的小人偶</figcaption></figure>
+        <figure class="ph"><img src="assets/companion-2.png" alt="收藏柜"><figcaption>家里的收藏柜</figcaption></figure>
+        <figure class="ph"><img src="assets/companion-3.png" alt="monitor doll 玩偶"><figcaption>监控玩偶</figcaption></figure>
+        <figure class="ph"><img src="assets/companion-4.png" alt="床头的挂件"><figcaption>床头挂件</figcaption></figure>
+      </div>
+      <div class="voice-pill" data-src="assets/voice-belong.mp3">
+        <span class="vp-icon">▶</span>
+        <span class="vp-label">播放采访原声</span>
+        <span class="vp-time">--:--</span>
+      </div>
+      <div class="quote">"每次回到宿舍，一上床看到它们就会变得很幸福。"<br><span style="font-size:11px;color:var(--ink-light)">—— 一位购买了许多偶像周边棉花娃娃的年轻人</span></div>
+    </div>
+
+    <!-- 释放感 -->
+    <div class="emo-panel orange" id="p3">
+      <h3>释放感 · 捏捏、拼豆、tangle、键盘按钮</h3>
+      <p class="body">学业、求职与职场压力带来失控感，脆皮捏捏、解压按键便成了低成本的情绪出口。捏碎、按压的脆响与触感提供即时反馈，让人在安全、可控的动作中短暂释放烦躁。</p>
+      <div class="gallery">
+        <figure class="ph"><img src="assets/release-1.png" alt="超轻粘土捏捏"><figcaption>手作粘土捏捏</figcaption></figure>
+        <figure class="ph"><img src="assets/release-2.png" alt="tangle解压绳"><figcaption>tangle解压绳</figcaption></figure>
+        <figure class="ph"><img src="assets/release-3.png" alt="解压键盘按键"><figcaption>解压键盘按键</figcaption></figure>
+      </div>
+      <p class="body dim">👇 点击唱片，收听它们的声音</p>
+      <div class="vinyl-row">
+        <div class="vinyl-wrap">
+          <div class="vinyl" data-sound="squish" style="--vc:#F2A2B9"></div>
+          <div class="v-label">脆皮捏捏</div>
+          <div class="v-status">点击播放</div>
+        </div>
+        <div class="vinyl-wrap">
+          <div class="vinyl" data-sound="tangle" style="--vc:#F4B97E"></div>
+          <div class="v-label">盘tangle</div>
+          <div class="v-status">点击播放</div>
+        </div>
+        <div class="vinyl-wrap">
+          <div class="vinyl" data-sound="pop" style="--vc:#A9C6E8"></div>
+          <div class="v-label">解压按键</div>
+          <div class="v-status">点击播放</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 归属感 -->
+    <div class="emo-panel green" id="p4">
+      <h3>归属感 · 线下活动与兴趣周边</h3>
+      <p class="body">从演唱会到live house，从明星周边到动漫谷子，从联名产品到主题活动——年轻人通过消费表达喜好，也在寻找拥有相同兴趣的人。喜欢同一个IP、追随同一位歌手、参加同一场活动，消费也可能成为进入兴趣圈层的入口。</p>
+      <div class="gallery">
+        <figure class="ph"><img src="assets/belong-1.png" alt="演唱会现场"><figcaption>演唱会现场</figcaption></figure>
+        <figure class="ph"><img src="assets/belong-2.png" alt="livehouse现场"><figcaption>livehouse现场</figcaption></figure>
+        <figure class="ph"><img src="assets/belong-3.png" alt="谷子痛柜"><figcaption>谷子痛柜</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 05 为什么付费 ========== -->
+  <section id="sec5">
+    <div class="reveal">
+      <span class="chip">05 号货架</span>
+      <h2 class="sec-title">我为什么愿意为<br><span class="hl">情绪价值</span>付费？</h2>
+      <p class="body">情绪消费的背后，并不是单一的购买冲动。对一些年轻人来说，消费是一种自我奖励；对另一些人来说，它意味着陪伴、认同，或是暂时从压力中抽离。</p>
+    </div>
+
+    <div class="reason reveal">
+      <div class="no">01</div>
+      <h3><span class="r-emoji">🎁</span>情绪补偿 · 给日常一点奖励</h3>
+      <p class="body">工作学习忙碌了一周，买一件喜欢很久的东西；完成一项任务后，去吃一顿想吃的美食。<b>消费成为犒赏自己的方式</b>，让普通日子拥有值得期待的小仪式。</p>
+    </div>
+    <div class="reason c2 reveal">
+      <div class="no">02</div>
+      <h3><span class="r-emoji">🧸</span>情感寄托 · 让商品承载情感</h3>
+      <p class="body">一只毛绒玩具、一件熟悉的周边，或一个能够随时交流的数字陪伴产品，都可能成为情感寄托。它们不一定能解决现实问题，却可能在独处时带来一点安慰。<b>消费者购买的除了物品本身，还有附着在物品上的个人意义。</b></p>
+    </div>
+    <div class="reason c3 reveal">
+      <div class="no">03</div>
+      <h3><span class="r-emoji">🎤</span>社交认同 · 找到同好</h3>
+      <p class="body">演唱会、潮玩收藏、粉丝文化等消费活动，能够提供交流话题和群体归属感。<b>商品和体验承载着共同的爱好</b>，让人找到可以交流、分享和产生共鸣的人。</p>
+    </div>
+
+    <div class="reveal">
+      <p class="body">《2025 Z世代情绪消费报告》显示，<b>46.8%</b>的青年认为情绪价值能够缓解压力和焦虑，<b>43.1%</b>的青年认为情绪价值让自己感到被需要、被看见。</p>
+      <div class="chart-card">
+        <div class="chart-title">💗 情绪价值，被谁"看见、回应、接住"？</div>
+        <div class="pill-row">
+          <span class="pill-tag">看 见</span>
+          <div class="pill-body">
+            <div class="pill-track"><div class="pill-fill" data-w="43.1%"><span>43.1%</span></div></div>
+            <p class="pill-desc">认为情绪价值让自己觉得被需要、被看见</p>
+          </div>
+        </div>
+        <div class="pill-row">
+          <span class="pill-tag">回 应</span>
+          <div class="pill-body">
+            <div class="pill-track"><div class="pill-fill" data-w="80%"><span>80.0%</span></div></div>
+            <p class="pill-desc">认为情绪价值主要来自亲密关系中的理解与回应</p>
+          </div>
+        </div>
+        <div class="pill-row">
+          <span class="pill-tag">接 住</span>
+          <div class="pill-body">
+            <div class="pill-track"><div class="pill-fill" data-w="46.8%"><span>46.8%</span></div></div>
+            <p class="pill-desc">认为情绪价值是缓解压力与焦虑的良药</p>
+          </div>
+        </div>
+        <div class="source">数据来源：上海市青少年研究中心联合Soul《2025 Z世代情绪消费报告》</div>
+      </div>
+      <p class="body">这说明，年轻人追求的并不只是购物带来的短暂快乐，也包括情绪上的<b>理解、陪伴和连接</b>。</p>
+    </div>
+
+    <div class="card reveal">
+      <video controls playsinline preload="metadata" src="assets/expert.mp4"
+             style="width:100%;border-radius:14px;display:block;background:#000;"></video>
+      <div class="quote" style="margin-top:12px;">
+        🎬 <b>专家观点</b> · 上海社会科学院应用经济研究所研究员、博士生导师 曹祎遐 认为：情绪经济的兴起，反映出当下消费需求正在发生变化，而供给端的创新也使得消费者潜在的需求被挖掘；代际更替也是重要原因之一，Z世代更加关注自身。
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 06 新闻游戏 ========== -->
+  <section id="game">
+    <div class="reveal">
+      <span class="chip orange">06 号货架</span>
+      <h2 class="sec-title">如果是你，<br>会为快乐花<span class="hl">多少钱</span>？</h2>
+      <p class="body">这个月你的生活费有 <b style="color:var(--pink-deep)">1500 元</b>。接下来你会遇到三次心动瞬间——每一次选择，都会影响这个月的余额。请凭真实想法作答 👇</p>
+    </div>
+
+    <div class="game-shell reveal" id="game-shell">
+      <div class="game-top">
+        <span class="lv" id="lv-label">第 1 / 3 关</span>
+        <span class="lv">📰 情绪消费体验官</span>
+      </div>
+      <div class="game-progress"><i class="done"></i><i></i><i></i></div>
+      <div class="money-box">
+        <span class="label">💰 本月余额</span>
+        <span class="num" id="money-num">¥1500</span>
+      </div>
+      <div id="q-area">
+        <div class="q-title"><span class="scene" id="q-scene"></span><span id="q-text"></span></div>
+        <div id="opt-area"></div>
+      </div>
+      <div id="result-area" style="display:none;">
+        <div class="result-hero">
+          <span class="emoji" id="r-emoji">🎉</span>
+          <div class="type" id="r-type"></div>
+          <div class="desc" id="r-desc"></div>
+          <div class="desc money" id="r-money"></div>
+        </div>
+        <button class="share-btn" id="share-btn">📤 生成战绩 · 分享给朋友</button>
+        <button class="share-btn ghost" id="restart-btn">🔄 再玩一次</button>
+      </div>
+    </div>
+    <p class="body dim reveal" style="text-align:center;">游戏结果不构成消费建议，快乐也没有标准答案 🙂</p>
+  </section>
+
+  <!-- ========== 07 边界 ========== -->
+  <section id="sec7" style="background:linear-gradient(180deg,#FFF8F0,#FBEFF2);">
+    <div class="reveal">
+      <span class="chip blue">07 号货架</span>
+      <h2 class="sec-title">当快乐有了价格，<br><span class="hl">消费的边界</span>在哪里？</h2>
+      <p class="body">情绪消费的另一面：对于一些年轻人来说，短暂的情绪消费确实能够带来满足感，但消费带来的快乐，究竟能够持续多久？</p>
+      <p class="body dim">2026年3月，中国青年报社社会调查中心联合问卷网对1502名青年开展的一项调查显示——</p>
+    </div>
+
+    <div class="chart-card reveal">
+      <div class="chart-title">🍬 购买潮玩盲盒后，年轻人的情绪体验如何？</div>
+      <div class="h-bar g"><div class="hb-label"><b>持续满足</b><span>53.1%</span></div><div class="hb-track"><div class="hb-fill" data-w="53.1%"></div></div></div>
+      <div class="h-bar y"><div class="hb-label"><b>短暂快乐，很快消退</b><span>20.3%</span></div><div class="hb-track"><div class="hb-fill" data-w="20.3%"></div></div></div>
+      <div class="h-bar r"><div class="hb-label"><b>有时后悔，觉得冲动</b><span>14.1%</span></div><div class="hb-track"><div class="hb-fill" data-w="14.1%"></div></div></div>
+      <div class="h-bar b"><div class="hb-label"><b>视抽取结果而定</b><span>11.0%</span></div><div class="hb-track"><div class="hb-fill" data-w="11%"></div></div></div>
+      <p class="body dim" style="font-size:11.5px;margin-top:8px;">另有 1.5% 表示购买后没有明显感觉。各项为受访者自述的购买后感受。</p>
+      <div class="source">数据来源：中国青年报《专家：要培养青少年辨别"虚假需求"的能力》，2026年3月4日</div>
+    </div>
+
+    <p class="body reveal">同样是为情绪买单，有人获得了持续的满足，也有人经历了短暂的兴奋，甚至产生后悔。<b>快乐与压力，可能就在一次消费之后同时出现。</b></p>
+
+    <div class="chart-card reveal">
+      <div class="chart-title">🧮 情绪消费占总支出比例的分布</div>
+      <div class="h-bar"><div class="hb-label"><b>控制在 21%—30%</b><span>26.72%</span></div><div class="hb-track"><div class="hb-fill" data-w="54%"></div></div></div>
+      <div class="h-bar b"><div class="hb-label"><b>控制在 5% 以内</b><span>25.25%</span></div><div class="hb-track"><div class="hb-fill" data-w="51%"></div></div></div>
+      <div class="source">数据来源：复旦发展研究院《2025年轻人生活方式报告》</div>
+    </div>
+
+    <p class="body reveal">这组数据提醒我们，情绪消费已经成为一部分年轻人日常支出中的重要组成，但不同人的收入、生活成本和消费能力并不相同。相同金额，对不同的人而言可能意味着完全不同的负担。</p>
+    <p class="body reveal"><b>情绪值得被满足，但快乐不只有消费一种方式。</b>一次与朋友的交谈、一场散步、一段属于自己的休息时间，同样可能带来慰藉。</p>
+
+    <div class="card reveal">
+      <h3 style="font-size:15px;margin-bottom:6px;">🎙️ 专家对话 ·《法治周末》</h3>
+      <p class="body dim">《法治周末》记者对话武汉理工大学心理健康与生涯发展研究所所长<b>雷五明</b>、北京德和衡律师事务所高级合伙人<b>马丽红</b>。</p>
+    </div>
+
+    <div class="card reveal">
+      <h3 style="font-size:15px;color:var(--pink-deep);">① "幸福是最大的情绪消费"</h3>
+      <p class="qa-q">记者：你对普通消费者有哪些建议，帮助其理性面对情绪消费、避免陷入"情绪负债"？</p>
+      <p class="qa-a"><b>雷五明：</b>首先，不要做消费与收益不成比例的情绪消费，把情绪消费比例控制在20%以下，尤其不要盲目攀比；其次，有意义的快乐是真正的幸福，而幸福是最大的情绪消费，不要过分追求短平快的情绪消费，而是选择高质量的、深层次的、有长效性的情绪消费。</p>
+      <p class="qa-a"><b>马丽红：</b>建议消费者树立"情绪财务观"：每一次为情绪买单都是一次投资，需评估回报是否真实可持续。其一，学会识别自身情绪来源，分清是短期波动还是深层需求，避免用消费填补空虚。其二，设定情绪消费预算，将其纳入日常开支规划，防止冲动透支。其三，多问三个问题："我买的是功能还是感觉？""这种感觉能持续多久？""有没有更低成本的替代方式？"最后，优先选择能促进自我成长的产品或服务，而非被动接受情绪操控。培养独立判断力，才是抵御营销话术最坚固的防线。</p>
+    </div>
+
+    <div class="card reveal">
+      <h3 style="font-size:15px;color:var(--blue-deep);">② "避免被情感刚需绑架"</h3>
+      <p class="qa-q">记者：如何界定"合理的情绪溢价"？消费者该如何区分"真实有价值情绪消费"和"营销陷阱"？</p>
+      <p class="qa-a"><b>马丽红：</b>合理的情绪溢价应建立在真实情感价值创造的基础上，如独特设计带来持久愉悦、专业服务实现情绪疏导、社群归属增强心理支持等。其定价需透明，并与成本、服务质量相匹配。</p>
+      <p class="qa-a">消费者可从三方面辨别真伪：一看是否具备可持续情感回馈，而非短暂刺激；二看是否有专业背书或用户长期好评，警惕"一次性感动"；三看营销话术是否夸大疗效，如宣称"治愈抑郁症""三天找回自信"等均属违规。建议消费者保持理性，区分"我喜欢"与"我需要"，避免被制造的"情感刚需"绑架。</p>
+    </div>
+
+    <p class="body reveal"><b>理性消费并不是拒绝所有能带来快乐的支出</b>，而是了解自己的需求，衡量自己的能力，并为自己的选择负责。消费可以是获得快乐的一种方式，但不应该成为获得快乐的唯一方式。</p>
+  </section>
+
+  <!-- ========== 结尾 ========== -->
+  <section id="ending">
+    <div class="reveal">
+      <span class="chip">出店口</span>
+      <h2 class="sec-title">当快乐有了价格，<br>别忘记<span class="hl">免费的部分</span></h2>
+      <p class="body" style="text-align:left;">情绪价值成为消费选择的重要因素，说明人们开始更加重视自己的感受，也更加愿意为兴趣、体验和精神满足付费。</p>
+      <p class="body" style="text-align:left;">但快乐并不总要通过购物获得。一次和朋友的聊天、一段独处的时间、一场不需要门票的日落，都可能成为生活里真实而珍贵的情绪补给。</p>
+      <p class="body" style="text-align:left;">或许，真正重要的不是我们为快乐花了多少钱，而是能否在消费之外，也找到照顾自己、理解自己和连接他人的方式。</p>
+      <p class="final-quote" style="margin-top:24px;">愿我们都能<span class="hl">买得起喜欢</span>，<br>也能拥有<span class="hl">不靠消费获得快乐</span>的能力。</p>
+
+      <div class="poster-slot" id="poster-slot">
+        <button class="share-btn" id="poster-btn">🎨 生成我的「快乐收据」分享海报</button>
+        <div class="poster-output" id="poster-output">
+          <img id="poster-img" alt="快乐收据海报">
+          <p class="poster-hint">📱 长按上方图片即可保存 / 转发给朋友</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <b>情绪杂货店 · 融合新闻 H5</b>
+    文字 / 数据来源：央视网、《2025 Z世代情绪消费报告》、知萌《2026中国消费趋势报告》、中国青年报社社会调查中心、复旦发展研究院《2025年轻人生活方式报告》等<br>
+    图片素材：作者自摄 / 自绘 · 仅用于课程实验演示
+  </footer>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ============ 封面开门 ============ */
+const cover=document.getElementById('cover');
+cover.addEventListener('click',()=>{
+  if(cover.classList.contains('opening'))return;
+  cover.classList.add('opening');
+  playPop();
+  setTimeout(()=>{cover.style.display='none';window.scrollTo(0,0);},1050);
+});
+
+/* ============ 滚动显现 + 图表触发 ============ */
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('on');
+      e.target.querySelectorAll('.bar').forEach(b=>b.style.height=b.dataset.h);
+      const bc=e.target.querySelector('.bar-chart');if(bc)bc.classList.add('on');
+      e.target.querySelectorAll('.hb-fill').forEach(b=>b.style.width=b.dataset.w);
+      e.target.querySelectorAll('.pill-fill').forEach(b=>b.style.width=b.dataset.w);
+      e.target.querySelectorAll('[data-count]').forEach(animCount);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* 数字滚动 */
+function animCount(el){
+  if(el.dataset.done)return;el.dataset.done=1;
+  const target=parseFloat(el.dataset.count),suffix=el.dataset.suffix||'';
+  const t0=performance.now(),dur=1400;
+  function step(t){
+    const p=Math.min((t-t0)/dur,1),v=target*(1-Math.pow(1-p,3));
+    el.textContent=(target%1!==0?v.toFixed(1):Math.round(v))+suffix;
+    if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* ============ 01 三件商品 ============ */
+const goodGift=document.getElementById('good-gift');
+const giftTip=document.getElementById('gift-tip');
+const boxPool=['assets/box-1.png','assets/box-2.png','assets/box-3.png','assets/box-4.png'];
+const HIDDEN_CHANCE=1/6; // 隐藏款概率，方便体验
+goodGift.addEventListener('click',()=>{
+  playPop(true);
+  const isHidden=Math.random()<HIDDEN_CHANCE;
+  const src=isHidden?'assets/box-hidden.png':boxPool[Math.floor(Math.random()*boxPool.length)];
+  const img=document.getElementById('box-result');
+  const txt=document.getElementById('draw-result');
+  goodGift.classList.add('opened');
+  // 重新触发弹出动画
+  img.style.animation='none';void img.offsetWidth;img.style.animation='';
+  img.src=src;
+  txt.textContent=isHidden?'🎉 恭喜你抽到隐藏款！':'哎呀，是普通款呢~';
+  txt.classList.toggle('hidden-hit',isHidden);
+  giftTip.textContent='再抽一次 🎁';
+});
+
+const squishStage=document.getElementById('squish-stage');
+const squishCount=document.getElementById('squish-count');
+let sqN=0,sqTimer=null;
+function squeeze(){
+  if(squishStage.classList.contains('squeezing'))return;
+  squishStage.classList.add('squeezing');
+  sqN++;squishCount.textContent='已捏 '+sqN+' 次';
+  playSqueak();
+  setTimeout(()=>squishStage.classList.remove('squeezing'),180);
+}
+squishStage.addEventListener('pointerdown',()=>{squeeze();clearInterval(sqTimer);sqTimer=setInterval(squeeze,260);});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>squishStage.addEventListener(ev,()=>clearInterval(sqTimer)));
+
+/* 木鱼：点一点敲一敲 */
+const muyuStage=document.getElementById('muyu-stage');
+const muyuCount=document.getElementById('muyu-count');
+let muN=0;
+muyuStage.addEventListener('pointerdown',()=>{
+  muN++;muyuCount.textContent='功德 +'+muN;
+  muyuStage.classList.add('knock');
+  playDong();
+  setTimeout(()=>muyuStage.classList.remove('knock'),130);
+});
+
+const goodTicket=document.getElementById('good-ticket');
+goodTicket.addEventListener('click',()=>{
+  if(goodTicket.classList.contains('opened'))return;
+  goodTicket.classList.add('opened');playPop(true);
+});
+
+/* ============ 04 情绪标签 ============ */
+document.querySelectorAll('.emo-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.emo-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.emo-panel').forEach(p=>p.classList.remove('show'));
+    tab.classList.add('active');
+    const p=document.getElementById(tab.dataset.panel);
+    p.classList.add('show');
+    playPop();
+    p.scrollIntoView({behavior:'smooth',block:'nearest'});
+    // 面板内未触发的图表补触发
+    p.querySelectorAll('.bar').forEach(b=>b.style.height=b.dataset.h);
+    p.querySelectorAll('.hb-fill').forEach(b=>b.style.width=b.dataset.w);
+    p.querySelectorAll('.pill-fill').forEach(b=>b.style.width=b.dataset.w);
+    p.querySelectorAll('[data-count]').forEach(animCount);
+  });
+});
+
+/* ============ 背景音乐（素材待补充：把文件存为 assets/bgm.mp3 即自动生效） ============ */
+const bgmBtn=document.getElementById('bgm-btn'),bgmEl=document.getElementById('bgm');
+bgmEl.addEventListener('error',()=>bgmBtn.style.display='none');
+bgmEl.addEventListener('canplay',()=>{bgmBtn.style.display='flex';});
+// 纯手动控制：点击播放，再点暂停（不自动播放）
+bgmBtn.addEventListener('click',e=>{
+  e.stopPropagation();
+  if(bgmEl.paused){bgmEl.play().then(()=>bgmBtn.classList.add('playing')).catch(()=>{});}
+  else{bgmEl.pause();bgmBtn.classList.remove('playing');}
+});
+
+/* ============ 采访原声播放 ============ */document.querySelectorAll('.voice-pill').forEach(p=>{
+  const audio=new Audio(p.dataset.src);audio.preload='metadata';
+  const icon=p.querySelector('.vp-icon'),label=p.querySelector('.vp-label');
+  const defLabel=label.textContent;
+  p.addEventListener('click',()=>{
+    playPop();
+    // 停掉其他原声
+    document.querySelectorAll('.voice-pill').forEach(x=>{
+      if(x!==p&&x._audio&&!x._audio.paused){
+        x._audio.pause();x._audio.currentTime=0;
+        x.querySelector('.vp-icon').textContent='▶';
+        x.querySelector('.vp-label').textContent=x.querySelector('.vp-label').dataset.def||'播放采访原声';
+      }
+    });
+    if(!audio.paused){
+      audio.pause();audio.currentTime=0;
+      icon.textContent='▶';label.textContent=defLabel;
+      return;
+    }
+    icon.textContent='⏸';label.textContent='♪ 播放中……';
+    audio.play().catch(()=>toast('音频加载失败，请稍后再试'));
+    audio.onended=()=>{icon.textContent='▶';label.textContent=defLabel;};
+  });
+  label.dataset.def=defLabel;
+  p._audio=audio;
+  // 自动填充音频时长
+  audio.addEventListener('loadedmetadata',()=>{
+    const t=p.querySelector('.vp-time');
+    if(t&&isFinite(audio.duration)){
+      const d=Math.round(audio.duration);
+      t.textContent=Math.floor(d/60)+':'+String(d%60).padStart(2,'0');
+    }
+  });
+});
+
+/* ============ 旋转唱片（真实音效） ============ */
+const SOUND_FILES={squish:'assets/sound-squish.mp3',tangle:'assets/sound-tangle.mp3',pop:'assets/sound-key.mp3'};
+let curAudio=null;
+document.querySelectorAll('.vinyl').forEach(v=>{
+  const audio=new Audio(SOUND_FILES[v.dataset.sound]||'');
+  audio.preload='metadata';
+  v.addEventListener('click',()=>{
+    playPop();
+    // 停掉其他唱片
+    document.querySelectorAll('.vinyl').forEach(x=>{
+      if(x!==v){
+        x.classList.remove('spinning');
+        const st=x.parentElement.querySelector('.v-status');
+        if(st)st.textContent='点击播放';
+      }
+    });
+    const status=v.parentElement.querySelector('.v-status');
+    // 再点一次 → 停止
+    if(curAudio===audio&&!audio.paused){
+      audio.pause();audio.currentTime=0;
+      v.classList.remove('spinning');status.textContent='点击播放';
+      curAudio=null;return;
+    }
+    if(curAudio&&curAudio!==audio){curAudio.pause();curAudio.currentTime=0;}
+    curAudio=audio;
+    v.classList.add('spinning');status.textContent='♪ 播放中';
+    audio.play().catch(()=>{
+      // 素材加载失败时回退为示意音
+      const map={squish:playSqueak,tangle:playCrunch,pop:playKey};
+      (map[v.dataset.sound]||playPop)();
+    });
+    audio.onended=()=>{v.classList.remove('spinning');status.textContent='点击播放';curAudio=null;};
+  });
+});
+
+/* ============ 音效合成（WebAudio，示意音，可替换为真实素材） ============ */
+let AC=null;
+function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}
+function playDong(){try{
+  const a=ac(),o=a.createOscillator(),g=a.createGain(),o2=a.createOscillator();
+  o.type='sine';o.frequency.setValueAtTime(760,a.currentTime);
+  o.frequency.exponentialRampToValueAtTime(180,a.currentTime+.18);
+  g.gain.setValueAtTime(.22,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.22);
+  o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.24);
+  o2.type='triangle';o2.frequency.setValueAtTime(1900,a.currentTime);
+  const g2=a.createGain();g2.gain.setValueAtTime(.06,a.currentTime);
+  g2.gain.exponentialRampToValueAtTime(.001,a.currentTime+.06);
+  o2.connect(g2).connect(a.destination);o2.start();o2.stop(a.currentTime+.07);
+}catch(e){}}
+function playPop(big){try{  const a=ac(),o=a.createOscillator(),g=a.createGain();
+  o.type='sine';o.frequency.setValueAtTime(big?520:660,a.currentTime);
+  o.frequency.exponentialRampToValueAtTime(big?180:900,a.currentTime+.12);
+  g.gain.setValueAtTime(.18,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.15);
+  o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.16);
+}catch(e){}}
+function playSqueak(){try{
+  const a=ac(),o=a.createOscillator(),g=a.createGain();
+  o.type='triangle';
+  o.frequency.setValueAtTime(380,a.currentTime);
+  o.frequency.linearRampToValueAtTime(820,a.currentTime+.08);
+  o.frequency.linearRampToValueAtTime(300,a.currentTime+.16);
+  g.gain.setValueAtTime(.14,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.18);
+  o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.19);
+}catch(e){}}
+function playCrunch(){try{
+  const a=ac(),len=a.sampleRate*.3,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<len;i++){const env=Math.pow(1-i/len,1.5);d[i]=(Math.random()*2-1)*env*(Math.random()<.7?1:.3);}
+  const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();
+  f.type='highpass';f.frequency.value=1200;
+  s.buffer=buf;g.gain.value=.16;s.connect(f).connect(g).connect(a.destination);s.start();
+}catch(e){}}
+function playKey(){try{
+  const a=ac(),o=a.createOscillator(),g=a.createGain();
+  o.type='square';o.frequency.setValueAtTime(180,a.currentTime);
+  g.gain.setValueAtTime(.12,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.08);
+  o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.09);
+  setTimeout(()=>playPop(),60);
+}catch(e){}}
+
+/* ============ 06 新闻游戏 ============ */
+const QUESTIONS=[
+  {scene:'第一关 · 心动瞬间',text:'喜欢的盲盒系列上新了，一个 69 元。你会怎么选？',
+   opts:[
+    {t:'买一个试试手气，25% 概率抽到自己喜欢的',c:69},
+    {t:'整盒端！100% 能抽到想要的款，但剩下的日子准备吃土',c:414},
+    {t:'一个也不买，看看电子版图片安慰一下自己',c:0}]},
+  {scene:'第二关 · 又上新了',text:'喜欢的 IP / 明星出了一整套新周边。你会怎么选？',
+   opts:[
+    {t:'只买自己真正用得到的周边',c:150},
+    {t:'all in！哪一款都无法割舍',c:600},
+    {t:'找朋友聊天，看其他物料转移注意力',c:0}]},
+  {scene:'第三关 · 终于官宣',text:'喜欢的偶像要开演唱会，门票+交通+住宿预计 1000 元。你会怎么选？',
+   opts:[
+    {t:'现场我一定要去！这份记忆无可替代',c:1000},
+    {t:'先冷静看看自己的预算再决定',c:0},
+    {t:'这次不去，在家听歌也很快乐',c:0}]}
+];
+const RESULTS=[
+  {min:800,type:'即时快乐派',emoji:'🎡',
+   desc:'你愿意为当下的心动和体验付费。喜欢就冲，快乐第一——记得偶尔也心疼一下月底的钱包哦。'},
+  {min:200,type:'快乐平衡派',emoji:'⚖️',
+   desc:'你在满足情绪需求和控制预算之间寻找平衡：值得的瞬间不亏待自己，不必要的支出也懂得取舍。'},
+  {min:-1,type:'理性规划派',emoji:'🧭',
+   desc:'你更愿意谨慎安排预算，也懂得寻找消费之外的快乐。生活里免费的日落，同样珍贵。'}
+];
+let gStep=0,gMoney=1500,gSpend=0,gType='';
+const qArea=document.getElementById('q-area'),optArea=document.getElementById('opt-area'),
+      resArea=document.getElementById('result-area'),moneyNum=document.getElementById('money-num'),
+      lvLabel=document.getElementById('lv-label'),progBars=document.querySelectorAll('.game-progress i');
+function fmt(n){return '¥'+n.toLocaleString();}
+function renderQ(){
+  lvLabel.textContent='第 '+(gStep+1)+' / 3 关';
+  moneyNum.textContent=fmt(gMoney);
+  const q=QUESTIONS[gStep];
+  document.getElementById('q-scene').textContent=q.scene;
+  document.getElementById('q-text').textContent=q.text;
+  optArea.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const d=document.createElement('div');d.className='opt';
+    d.innerHTML='<span class="abc">'+'ABC'[i]+'</span><span style="flex:1">'+o.t+'</span><span class="cost">'+(o.c?'-'+o.c+'元':'0元')+'</span>';
+    d.addEventListener('click',()=>choose(o));
+    optArea.appendChild(d);
+  });
+}
+function choose(o){
+  gMoney-=o.c;gSpend+=o.c;
+  moneyNum.classList.add('shake');setTimeout(()=>moneyNum.classList.remove('shake'),500);
+  moneyNum.textContent=fmt(gMoney);
+  if(o.c>0)playCrunch();else playPop();
+  progBars[gStep].classList.add('done');
+  gStep++;
+  if(gStep<QUESTIONS.length){setTimeout(renderQ,450);}
+  else{setTimeout(showResult,500);}
+}
+function showResult(){
+  qArea.style.display='none';
+  lvLabel.textContent='通关！';
+  const r=RESULTS.find(x=>gSpend>=x.min);
+  gType=r.type;
+  window.__gameResult={spend:gSpend,type:gType};
+  document.getElementById('r-emoji').textContent=r.emoji;
+  document.getElementById('r-type').textContent=r.type;
+  document.getElementById('r-desc').textContent=r.desc;
+  document.getElementById('r-money').textContent='这个月你为快乐花了 '+gSpend+' 元，余额 '+gMoney+' 元';
+  resArea.style.display='block';
+  playPop(true);
+}
+document.getElementById('restart-btn').addEventListener('click',()=>{
+  gStep=0;gMoney=1500;gSpend=0;
+  progBars.forEach(b=>b.classList.remove('done'));
+  resArea.style.display='none';qArea.style.display='block';
+  renderQ();playPop();
+});
+document.getElementById('share-btn').addEventListener('click',()=>{
+  const txt='我在「情绪杂货店」的新闻游戏里为快乐花了 '+gSpend+' 元，是'+gType+'！余额还剩 '+gMoney+' 元。你会怎么选？';
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>toast('战绩已复制，快去粘贴给朋友吧 🎉'));
+  }else{toast('长按屏幕截图，分享你的快乐账单 🎉');}
+  playPop(true);
+});
+renderQ();
+
+/* ============ 结尾：Canvas 生成"快乐收据"海报 ============ */
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+document.getElementById('poster-btn').addEventListener('click',()=>{
+  const c=document.createElement('canvas');c.width=750;c.height=1060;
+  const ctx=c.getContext('2d');
+  // 背景
+  const g=ctx.createLinearGradient(0,0,750,1060);
+  g.addColorStop(0,'#FBD8DF');g.addColorStop(.5,'#EAF2FB');g.addColorStop(1,'#FFF6E9');
+  ctx.fillStyle=g;ctx.fillRect(0,0,750,1060);
+  // 虚线边框卡片
+  ctx.setLineDash([12,10]);ctx.strokeStyle='rgba(242,162,185,.8)';ctx.lineWidth=3;
+  roundRect(ctx,36,36,678,988,36);ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='rgba(255,255,255,.9)';
+  roundRect(ctx,54,54,642,952,28);ctx.fill();
+  ctx.textAlign='center';
+  // 收据头部
+  ctx.fillStyle='#F2A2B9';ctx.font='600 22px sans-serif';
+  ctx.fillText('- - - - - - ✂ - - - - - -',375,120);
+  ctx.fillStyle='#57506B';ctx.font='bold 62px sans-serif';
+  ctx.fillText('情绪杂货店',375,200);
+  ctx.fillStyle='#8A8399';ctx.font='24px sans-serif';
+  ctx.fillText('快 乐 收 据 · HAPPINESS RECEIPT',375,248);
+  // 分隔线
+  ctx.strokeStyle='rgba(87,80,107,.15)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(110,290);ctx.lineTo(640,290);ctx.stroke();
+  // 账目行
+  const rows=[
+    ['惊喜感 · 拆开盲盒的瞬间','×1'],
+    ['陪伴感 · 床头的毛绒玩偶','×1'],
+    ['释放感 · 捏捏与解压按键','×1'],
+    ['归属感 · 一场演唱会门票','×1'],
+    ['免费赠品 · 一场不需要门票的日落','×∞']
+  ];
+  ctx.font='26px sans-serif';
+  rows.forEach((r,i)=>{
+    const y=350+i*54;
+    ctx.textAlign='left';ctx.fillStyle='#57506B';ctx.fillText(r[0],110,y);
+    ctx.textAlign='right';ctx.fillStyle='#F2A2B9';ctx.fillText(r[1],640,y);
+    ctx.strokeStyle='rgba(87,80,107,.08)';
+    ctx.beginPath();ctx.moveTo(110,y+22);ctx.lineTo(640,y+22);ctx.stroke();
+  });
+  // 游戏结果
+  let ry=680;
+  if(window.__gameResult){
+    ctx.textAlign='center';ctx.fillStyle='#57506B';ctx.font='600 28px sans-serif';
+    ctx.fillText('我是「'+window.__gameResult.type+'」',375,ry);
+    ctx.fillStyle='#E89C52';ctx.font='bold 40px sans-serif';
+    ctx.fillText('本月为快乐消费：¥'+window.__gameResult.spend,375,ry+56);
+    ry+=110;
+  }
+  // 金句
+  ctx.textAlign='center';ctx.fillStyle='#57506B';ctx.font='bold 34px sans-serif';
+  ctx.fillText('愿我们都能买得起喜欢，',375,ry+40);
+  ctx.fillText('也能拥有不靠消费获得快乐的能力。',375,ry+92);
+  // 底部
+  ctx.fillStyle='#8A8399';ctx.font='20px sans-serif';
+  ctx.fillText('融合新闻 H5《情绪杂货店》 · 2026 冬',375,940);
+  ctx.fillStyle='#F2A2B9';ctx.font='600 22px sans-serif';
+  ctx.fillText('- - - - - - 谢谢惠顾 - - - - - -',375,975);
+  // 输出
+  document.getElementById('poster-img').src=c.toDataURL('image/png');
+  document.getElementById('poster-output').style.display='block';
+  document.getElementById('poster-btn').style.display='none';
+  toast('海报已生成，长按图片保存 🎉');
+  playPop(true);
+});
+
+/* ============ toast ============ */
+let toastTimer=null;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+/* ============ 背景音乐占位开关已由上方真实播放器接管 ============ */
+</script>
+</body>
+</html>
